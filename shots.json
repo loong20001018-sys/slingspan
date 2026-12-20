@@ -1,0 +1,11 @@
+{
+  "title": "SLINGSPAN",
+  "entry": "game/index.html",
+  "viewport": { "width": 1280, "height": 800 },
+  "shots": [
+    { "id": "cover", "file": "01-cover.png", "url": "index.html?shot=cover", "waitMs": 250, "description": "Hero banked whip turn over shaded canyon terrain, taut amber cable, gyro-drogue swing arc, runway ahead centre, lit dashboard and HUD." },
+    { "id": "course", "file": "02-course.png", "url": "index.html?shot=course", "waitMs": 250, "description": "Sky-pylon anchor-pivot slingshot around Pylon 2 collar with crimson-amber tension, swing arc, runway ahead centre, radar and gauges." },
+    { "id": "menu", "file": "03-menu.png", "url": "index.html?shot=menu", "waitMs": 250, "description": "Hangar Rig Matrix (16 RIGS FLYING - 1440 MATRIX) across 4 ODE axes with physics delta bars over live flight vista." },
+    { "id": "results", "file": "04-results.png", "url": "index.html?shot=results", "waitMs": 250, "description": "Sortie score breakdown overlaid cleanly below HUD over live runway approach." }
+  ]
+}

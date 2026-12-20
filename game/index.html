@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SLINGSPAN — Tethered Gyro-Drogue Flight</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="stage">
+<canvas id="gameCanvas" width="1280" height="800"></canvas>
+<section id="titleBanner" class="title-banner">
+<div class="title-kicker">COUPLED GYRO-DROGUE FLIGHT</div>
+<h1 class="title-logo">SLINGSPAN</h1>
+<p class="title-hook">Reel your weighted tail drogue to shift CG, snap-tighten whip turns, and slingshot around sky-pylons.</p>
+<div class="title-actions">
+<button id="btnTitleFly" type="button" class="btn-primary">FLY SORTIE</button>
+<button id="btnTitleHangar" type="button" class="btn-secondary">HANGAR MATRIX</button>
+</div>
+</section>
+<div id="topControlsBar" class="quick-bar hidden">
+<button id="btnQuickPause" type="button">PAUSE [P]</button>
+<button id="btnQuickCam" type="button">CAM: CHASE</button>
+<button id="btnQuickMute" type="button">AUDIO: ON</button>
+<button id="btnQuickHelp" type="button">HELP [H]</button>
+<button id="btnQuickHangar" type="button">HANGAR [M]</button>
+</div>
+<section id="hangarOverlay" class="overlay hangar-overlay hidden">
+<div class="hangar-panel">
+<header class="hangar-head">
+<div>
+<div class="hangar-kicker">SLINGSPAN FLIGHT HANGAR · COUPLED ODE RIGGING</div>
+<h2 class="hangar-title">SELECT TETHER RIG</h2>
+</div>
+<div id="hangarMatrixBadge" class="matrix-badge">16 RIGS FLYING - 1440 MATRIX</div>
+</header>
+<div id="hangarRigSummary" class="rig-summary"></div>
+<div class="hangar-columns">
+<div id="hangarAxesHost" class="axes-column"></div>
+<aside class="delta-column">
+<div class="delta-heading">COUPLED PHYSICS DELTA BARS</div>
+<div id="hangarDeltaHost" class="delta-bars-host"></div>
+<div class="hangar-footer">
+<button id="btnHangarLaunch" type="button" class="btn-primary btn-wide">LAUNCH SORTIE</button>
+<button id="btnHangarHelp" type="button" class="btn-secondary">FLIGHT MANUAL [H]</button>
+</div>
+</aside>
+</div>
+</div>
+</section>
+<section id="resultsOverlay" class="results-overlay hidden">
+<div class="results-card">
+<div id="resultsBadge" class="results-badge success">SLINGSHOT CHAIN COMPLETE</div>
+<h2 id="resultsTitle" class="results-title">RUNWAY TOUCHDOWN</h2>
+<div id="resultsRigLine" class="results-rig"></div>
+<div id="resultsGrid" class="results-grid"></div>
+<div class="results-total-row"><span>TOTAL SORTIE SCORE</span><strong id="resultsTotal">0</strong></div>
+<div class="results-actions">
+<button id="btnResultsReplay" type="button" class="btn-primary">FLY AGAIN</button>
+<button id="btnResultsHangar" type="button" class="btn-secondary">HANGAR MATRIX</button>
+</div>
+</div>
+</section>
+<section id="pauseOverlay" class="overlay center-modal hidden">
+<div class="modal-card">
+<div class="modal-kicker">SIMULATION PAUSED</div>
+<h2 class="modal-title">SLINGSPAN</h2>
+<div class="modal-actions">
+<button id="btnPauseResume" type="button" class="btn-primary">RESUME [P]</button>
+<button id="btnPauseRestart" type="button" class="btn-secondary">RESTART [BACKSPACE]</button>
+<button id="btnPauseHangar" type="button" class="btn-secondary">HANGAR [M]</button>
+<button id="btnPauseHelp" type="button" class="btn-secondary">HELP [H]</button>
+</div>
+</div>
+</section>
+<section id="helpOverlay" class="overlay center-modal hidden">
+<div class="modal-card help-card">
+<div class="modal-kicker">TETHERED FLIGHT MANUAL</div>
+<h2 class="modal-title">HOW TO SLINGSPAN</h2>
+<div class="help-grid">
+<div class="help-block">
+<h3>THE TETHER HOOK</h3>
+<ul>
+<li><strong>Long Cable:</strong> Stable weathervane pull, wide arcs, slack risk when diving.</li>
+<li><strong>Reel In Mid-Turn (Q / R / Wheel Up):</strong> Ice-skater effect accelerates the swinging drogue and yanks your tail into tight whip turns.</li>
+<li><strong>Slack → Taut Snap:</strong> Diving makes cable cyan/slack (twitchy); pulling up snaps it taut with a pitch/yaw impulse.</li>
+<li><strong>Pylon Pivot:</strong> Sweep your cable near a sky-pylon collar to latch a live fulcrum, orbit, then press <strong>SPACE</strong> to fling out.</li>
+<li><strong>Sway Resonance:</strong> Over-banking excites pendulum sway; counter-bank or change cable length to damp it.</li>
+</ul>
+</div>
+<div class="help-block">
+<h3>CONTROLS</h3>
+<ul>
+<li><strong>Arrows / WASD</strong> or <strong>Left-Mouse Drag:</strong> Pitch &amp; Roll</li>
+<li><strong>Shift / Ctrl:</strong> Throttle Up / Down</li>
+<li><strong>Q / E</strong> (or <strong>R / F</strong>, <strong>Mouse Wheel</strong>): Reel Cable In / Out</li>
+<li><strong>Space:</strong> Release Pylon Anchor (Slingshot Fling)</li>
+<li><strong>C:</strong> Cycle Auto-Framing Camera</li>
+<li><strong>P / Esc:</strong> Pause · <strong>Backspace:</strong> Restart · <strong>M:</strong> Hangar · <strong>V:</strong> Audio</li>
+</ul>
+</div>
+</div>
+<div class="modal-actions"><button id="btnHelpClose" type="button" class="btn-primary">CLOSE MANUAL</button></div>
+</div>
+</section>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
