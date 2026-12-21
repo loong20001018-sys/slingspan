@@ -1,98 +1,73 @@
-// Solid-shaded 3D heightfield terrain mesh: forest/meadow contrast, rock cliffs, snow peaks, winding riverbanks, fog.
+// Golden-hour 3D heightfield terrain mesh: field patches, turquoise riverbanks, stratified cliffs, snow peaks, warm fog.
 import { projectPoint } from './cameraMath.js';
 import { WATER_LEVEL } from './physicsConstants.js';
 import { sampleTerrain } from './terrainHeight.js';
 import { clamp, dot3, lerp, norm3 } from './vec3.js';
-function parseHexRgb(hex) {
- const v = parseInt(hex.slice(1), 16);
- return [(v >> 16) & 255, (v >> 8) & 255, v & 255];
-}
-function biomeColorRgb(wx, wz, h, slope, isWater, bankFactor, onRunway) {
- if (isWater) {
-  const rip = Math.sin(wx * 0.06 + wz * 0.04) * 8;
-  return [14 + rip * 0.3, 62 + rip, 114 + rip * 1.2];
+const hexRgb = (h) => { const v = parseInt(h.slice(1), 16); return [(v >> 16) & 255, (v >> 8) & 255, v & 255]; };
+function biomeRgb(wx, wz, h, sl, wat, bnk, rwy, course) {
+ const pal = course.palette, tc = course.terrain;
+ if (wat) { const rp = Math.sin(wx * 0.055 + wz * 0.045) * 14; return [pal.water[0] + rp * 0.4, pal.water[1] + rp, pal.water[2] + rp * 1.1]; }
+ if (rwy) return [92, 128, 76];
+ const fx = Math.floor((wx + 1800) / 115), fz = Math.floor((wz + 1800) / 135);
+ const hash = Math.abs(Math.sin(fx * 12.9898 + fz * 78.233) * 43758.5453) % 1;
+ const fMix = tc.fieldBlend * clamp(1 - (h - 14) / 46, 0, 1) * clamp(1 - sl * 3.8, 0, 1);
+ const org = 0.5 + 0.5 * Math.sin(wx * 0.011 + wz * 0.008) * Math.cos(wx * 0.006 - wz * 0.013);
+ let r = lerp(pal.pine[0], pal.meadow[0], org), g = lerp(pal.pine[1], pal.meadow[1], org), b = lerp(pal.pine[2], pal.meadow[2], org);
+ if (fMix > 0.05) {
+  const tg = hash > 0.64 ? pal.wheat : hash > 0.28 ? pal.meadow : [pal.meadow[0] + 24, pal.meadow[1] + 18, pal.meadow[2] - 8];
+  r = lerp(r, tg[0], fMix * 0.82); g = lerp(g, tg[1], fMix * 0.82); b = lerp(b, tg[2], fMix * 0.82);
  }
- if (onRunway) return [64, 80, 56];
- const patch = 0.5 + 0.5 * Math.sin(wx * 0.011 + wz * 0.008) * Math.cos(wx * 0.006 - wz * 0.013);
- let r = lerp(34, 78, patch), g = lerp(64, 108, patch), b = lerp(38, 52, patch);
- if (bankFactor > 0.05 && h < 22) {
-  const gr = clamp((1 - h / 12) * bankFactor, 0, 1), pt = clamp(bankFactor * 0.85, 0, 1);
-  r = lerp(lerp(r, 28, pt * 0.65), 94, gr);
-  g = lerp(lerp(g, 56, pt * 0.65), 88, gr);
-  b = lerp(lerp(b, 36, pt * 0.65), 76, gr);
+ if (bnk > 0.05 && h < 24) {
+  const gr = clamp((1 - h / 13) * bnk, 0, 1), pt = clamp(bnk * 0.8, 0, 1);
+  r = lerp(lerp(r, pal.pine[0], pt * 0.55), 214, gr); g = lerp(lerp(g, pal.pine[1], pt * 0.55), 192, gr); b = lerp(lerp(b, pal.pine[2], pt * 0.55), 146, gr);
  }
- if (h > 62) {
-  const rt = clamp((h - 62) / 68, 0, 1), st = Math.sin(h * 0.14 + wx * 0.008) * 14;
-  r = lerp(r, 92 + st, rt); g = lerp(g, 88 + st * 0.8, rt); b = lerp(b, 84 + st * 0.6, rt);
+ if (h > 56) {
+  const rt = clamp((h - 56) / 64, 0, 1), st = Math.sin(h * 0.14 + wx * 0.008) * 18;
+  r = lerp(r, pal.rock[0] + st, rt); g = lerp(g, pal.rock[1] + st * 0.85, rt); b = lerp(b, pal.rock[2] + st * 0.65, rt);
  }
- if (slope > 0.22) {
-  const ct = clamp((slope - 0.22) / 0.28, 0, 1), st = Math.sin(h * 0.18) * 16;
-  r = lerp(r, 82 + st, ct); g = lerp(g, 74 + st * 0.7, ct); b = lerp(b, 70 + st * 0.5, ct);
+ if (sl > 0.2) {
+  const ct = clamp((sl - 0.2) / 0.28, 0, 1), st = Math.sin(h * 0.18) * 20;
+  r = lerp(r, pal.rock[0] - 12 + st, ct); g = lerp(g, pal.rock[1] - 14 + st * 0.75, ct); b = lerp(b, pal.rock[2] - 10 + st * 0.55, ct);
  }
- const snowLine = 132 + Math.sin(wx * 0.007 - wz * 0.006) * 16;
- if (h > snowLine && slope < 0.48) {
-  const sn = clamp(((h - snowLine) / 38) * (1 - slope * 1.45), 0, 1);
-  r = lerp(r, 234, sn); g = lerp(g, 240, sn); b = lerp(b, 249, sn);
+ const sln = tc.snowLine + Math.sin(wx * 0.007 - wz * 0.006) * 16;
+ if (h > sln && sl < 0.52) {
+  const sn = clamp(((h - sln) / 34) * (1 - sl * 1.25), 0, 1);
+  r = lerp(r, 246, sn); g = lerp(g, 250, sn); b = lerp(b, 255, sn);
  }
  return [r, g, b];
 }
-export function renderTerrainMesh(ctx, cam, windCfg, timeSec) {
- const sunDir = norm3({ x: windCfg.sunDir.x * 1.45, y: windCfg.sunDir.y * 0.92, z: windCfg.sunDir.z * 0.75 });
- const fogRgb = parseHexRgb(windCfg.fogColor);
- const step = 38, halfCols = 23, halfRows = 24, cols = halfCols * 2 + 1, rows = halfRows * 2 + 1;
- const cx0 = Math.round((cam.pos.x + cam.forward.x * 540) / step) * step;
- const cz0 = Math.round((cam.pos.z + cam.forward.z * 540) / step) * step;
+export function renderTerrainMesh(ctx, cam, course, timeSec) {
+ const pal = course.palette, sun = norm3({ x: pal.sunDir.x * 1.45, y: pal.sunDir.y * 0.96, z: pal.sunDir.z * 0.78 }), fog = hexRgb(pal.fogColor);
+ const step = 38, hc = 23, hr = 24, cols = hc * 2 + 1, rows = hr * 2 + 1;
+ const cx0 = Math.round((cam.pos.x + cam.forward.x * 540) / step) * step, cz0 = Math.round((cam.pos.z + cam.forward.z * 540) / step) * step;
  const verts = new Array(rows * cols);
  for (let r = 0; r < rows; r++) {
-  const wz = cz0 + (r - halfRows) * step;
+  const wz = cz0 + (r - hr) * step;
   for (let c = 0; c < cols; c++) {
-   const wx = cx0 + (c - halfCols) * step, s = sampleTerrain(wx, wz);
-   verts[r * cols + c] = {
-    wx, wz, h: s.height, normal: s.normal, slope: s.slope, isWater: s.isWater,
-    bankFactor: s.bankFactor, onRunway: s.onRunway, pr: projectPoint(cam, { x: wx, y: s.height, z: wz }),
-   };
+   const wx = cx0 + (c - hc) * step, s = sampleTerrain(wx, wz, course.terrain);
+   verts[r * cols + c] = { wx, wz, h: s.height, n: s.normal, sl: s.slope, w: s.isWater, bk: s.bankFactor, rw: s.onRunway, pr: projectPoint(cam, { x: wx, y: s.height, z: wz }) };
   }
  }
- const quads = [], margin = 130;
- for (let r = 0; r < rows - 1; r++) {
-  for (let c = 0; c < cols - 1; c++) {
-   const v00 = verts[r * cols + c], v10 = verts[r * cols + c + 1], v11 = verts[(r + 1) * cols + c + 1], v01 = verts[(r + 1) * cols + c];
-   if (!v00.pr.visible || !v10.pr.visible || !v11.pr.visible || !v01.pr.visible) continue;
-   if (Math.max(v00.pr.sx, v10.pr.sx, v11.pr.sx, v01.pr.sx) < -margin || Math.min(v00.pr.sx, v10.pr.sx, v11.pr.sx, v01.pr.sx) > cam.width + margin) continue;
-   if (Math.max(v00.pr.sy, v10.pr.sy, v11.pr.sy, v01.pr.sy) < -margin || Math.min(v00.pr.sy, v10.pr.sy, v11.pr.sy, v01.pr.sy) > cam.height + margin) continue;
-   const avgZ = (v00.pr.cz + v10.pr.cz + v11.pr.cz + v01.pr.cz) * 0.25;
-   if (avgZ > 2200) continue;
-   quads.push({ v00, v10, v11, v01, avgZ });
-  }
+ const quads = [], mg = 130;
+ for (let r = 0; r < rows - 1; r++) for (let c = 0; c < cols - 1; c++) {
+  const a = verts[r * cols + c], b = verts[r * cols + c + 1], d = verts[(r + 1) * cols + c + 1], e = verts[(r + 1) * cols + c];
+  if (!a.pr.visible || !b.pr.visible || !d.pr.visible || !e.pr.visible) continue;
+  if (Math.max(a.pr.sx, b.pr.sx, d.pr.sx, e.pr.sx) < -mg || Math.min(a.pr.sx, b.pr.sx, d.pr.sx, e.pr.sx) > cam.width + mg) continue;
+  if (Math.max(a.pr.sy, b.pr.sy, d.pr.sy, e.pr.sy) < -mg || Math.min(a.pr.sy, b.pr.sy, d.pr.sy, e.pr.sy) > cam.height + mg) continue;
+  const az = (a.pr.cz + b.pr.cz + d.pr.cz + e.pr.cz) * 0.25;
+  if (az <= 2250) quads.push({ a, b, d, e, az });
  }
- quads.sort((a, b) => b.avgZ - a.avgZ);
- const glint = Math.sin(timeSec * 1.9) * 0.08;
+ quads.sort((x, y) => y.az - x.az);
+ const gl = Math.sin(timeSec * 1.9) * 0.08;
  for (let i = 0; i < quads.length; i++) {
-  const { v00, v10, v11, v01, avgZ } = quads[i];
-  const avgX = (v00.wx + v10.wx + v11.wx + v01.wx) * 0.25;
-  const avgWz = (v00.wz + v10.wz + v11.wz + v01.wz) * 0.25;
-  const avgH = (v00.h + v10.h + v11.h + v01.h) * 0.25;
-  const avgSlope = (v00.slope + v10.slope + v11.slope + v01.slope) * 0.25;
-  const avgBank = (v00.bankFactor + v10.bankFactor + v11.bankFactor + v01.bankFactor) * 0.25;
-  const isWater = avgH <= WATER_LEVEL + 0.55 && (v00.isWater || v10.isWater || v11.isWater || v01.isWater);
-  const onRunway = v00.onRunway || v10.onRunway || v11.onRunway || v01.onRunway;
-  const ndl = clamp(dot3({
-   x: (v00.normal.x + v10.normal.x + v11.normal.x + v01.normal.x) * 0.25,
-   y: (v00.normal.y + v10.normal.y + v11.normal.y + v01.normal.y) * 0.25,
-   z: (v00.normal.z + v10.normal.z + v11.normal.z + v01.normal.z) * 0.25,
-  }, sunDir), 0, 1);
-  const base = biomeColorRgb(avgX, avgWz, avgH, avgSlope, isWater, avgBank, onRunway);
-  const cool = (1 - ndl) * 0.32;
-  const warm = isWater ? 0.8 + ndl * 0.45 + glint * Math.sin(avgWz * 0.03) : 0.30 + ndl * 0.92;
-  const fogT = clamp((avgZ - 620) / 1450, 0, 0.84);
-  const rr = Math.round(lerp(clamp(base[0] * warm + ndl * 14, 0, 255), fogRgb[0], fogT));
-  const gg = Math.round(lerp(clamp(base[1] * warm + ndl * 6, 0, 255), fogRgb[1], fogT));
-  const bb = Math.round(lerp(clamp(base[2] * (warm + cool * 0.55) + cool * 26, 0, 255), fogRgb[2], fogT));
-  const col = `rgb(${rr},${gg},${bb})`;
-  ctx.fillStyle = col; ctx.strokeStyle = col; ctx.lineWidth = 0.85;
-  ctx.beginPath();
-  ctx.moveTo(v00.pr.sx, v00.pr.sy); ctx.lineTo(v10.pr.sx, v10.pr.sy);
-  ctx.lineTo(v11.pr.sx, v11.pr.sy); ctx.lineTo(v01.pr.sx, v01.pr.sy);
-  ctx.closePath(); ctx.fill(); ctx.stroke();
+  const { a, b, d, e, az } = quads[i];
+  const ah = (a.h + b.h + d.h + e.h) * 0.25, wat = ah <= WATER_LEVEL + 0.55 && (a.w || b.w || d.w || e.w);
+  const ndl = clamp(dot3({ x: (a.n.x + b.n.x + d.n.x + e.n.x) * 0.25, y: (a.n.y + b.n.y + d.n.y + e.n.y) * 0.25, z: (a.n.z + b.n.z + d.n.z + e.n.z) * 0.25 }, sun), 0, 1);
+  const awz = (a.wz + b.wz + d.wz + e.wz) * 0.25;
+  const base = biomeRgb((a.wx + b.wx + d.wx + e.wx) * 0.25, awz, ah, (a.sl + b.sl + d.sl + e.sl) * 0.25, wat, (a.bk + b.bk + d.bk + e.bk) * 0.25, a.rw || b.rw || d.rw || e.rw, course);
+  const sc = (1 - ndl) * 0.26, wl = wat ? 0.92 + ndl * 0.35 + gl * Math.sin(awz * 0.03) : 0.48 + ndl * 0.8, ft = clamp((az - 680) / 1450, 0, 0.8);
+  const col = `rgb(${Math.round(lerp(clamp(base[0] * wl + ndl * 24, 0, 255), fog[0], ft))},${Math.round(lerp(clamp(base[1] * wl + ndl * 14, 0, 255), fog[1], ft))},${Math.round(lerp(clamp(base[2] * (wl + sc * 0.5) + sc * 34, 0, 255), fog[2], ft))})`;
+  ctx.fillStyle = ctx.strokeStyle = col; ctx.lineWidth = 0.85;
+  ctx.beginPath(); ctx.moveTo(a.pr.sx, a.pr.sy); ctx.lineTo(b.pr.sx, b.pr.sy); ctx.lineTo(d.pr.sx, d.pr.sy); ctx.lineTo(e.pr.sx, e.pr.sy); ctx.closePath(); ctx.fill(); ctx.stroke();
  }
 }

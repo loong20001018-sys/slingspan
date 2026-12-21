@@ -7,8 +7,8 @@ export function sampleWindField(windCfg, x, y, z, timeSec) {
  const wallProx = Math.exp(-Math.pow((Math.abs(x) - 340) / 170, 2));
  const updraft = wallProx * (0.5 + 0.5 * Math.sin(z * 0.0055 + timeSec * 0.45)) * windCfg.thermalStrength;
  return {
-  x: windCfg.baseWindVec.x * shear + (Math.sin(p1) * 0.65 + Math.cos(p2) * 0.35) * windCfg.gustAmp,
-  y: windCfg.baseWindVec.y + updraft + Math.sin(p2) * windCfg.gustAmp * 0.14,
-  z: windCfg.baseWindVec.z * shear + (Math.cos(p1 * 0.85) * 0.6 + Math.sin(p2 * 1.1) * 0.4) * windCfg.gustAmp * 0.7,
+ x: windCfg.baseWindVec.x * shear + (Math.sin(p1) * 0.65 + Math.cos(p2) * 0.35) * windCfg.gustAmp,
+ y: windCfg.baseWindVec.y + updraft + Math.sin(p2) * windCfg.gustAmp * 0.14,
+ z: windCfg.baseWindVec.z * shear + (Math.cos(p1 * 0.85) * 0.6 + Math.sin(p2 * 1.1) * 0.4) * windCfg.gustAmp * 0.7,
  };
 }

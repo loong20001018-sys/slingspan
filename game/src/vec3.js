@@ -41,16 +41,16 @@ export function eulerToBasis(yaw, pitch, roll) {
  const right0 = { x: cy, y: 0, z: -sy };
  const up0 = { x: -sy * sp, y: cp, z: -cy * sp };
  return {
-  forward,
-  right: { x: right0.x * cr - up0.x * sr, y: right0.y * cr - up0.y * sr, z: right0.z * cr - up0.z * sr },
-  up: { x: up0.x * cr + right0.x * sr, y: up0.y * cr + right0.y * sr, z: up0.z * cr + right0.z * sr },
+ forward,
+ right: { x: right0.x * cr - up0.x * sr, y: right0.y * cr - up0.y * sr, z: right0.z * cr - up0.z * sr },
+ up: { x: up0.x * cr + right0.x * sr, y: up0.y * cr + right0.y * sr, z: up0.z * cr + right0.z * sr },
  };
 }
 export function localToWorld(o, b, lx, ly, lz) {
  return {
-  x: o.x + b.right.x * lx + b.up.x * ly + b.forward.x * lz,
-  y: o.y + b.right.y * lx + b.up.y * ly + b.forward.y * lz,
-  z: o.z + b.right.z * lx + b.up.z * ly + b.forward.z * lz,
+ x: o.x + b.right.x * lx + b.up.x * ly + b.forward.x * lz,
+ y: o.y + b.right.y * lx + b.up.y * ly + b.forward.y * lz,
+ z: o.z + b.right.z * lx + b.up.z * ly + b.forward.z * lz,
  };
 }
 export function projectPointOnSegment(p, a, b) {

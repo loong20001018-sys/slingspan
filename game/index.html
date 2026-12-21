@@ -10,12 +10,12 @@
 <div id="stage">
 <canvas id="gameCanvas" width="1280" height="800"></canvas>
 <section id="titleBanner" class="title-banner">
-<div class="title-kicker">COUPLED GYRO-DROGUE FLIGHT</div>
+<div class="title-kicker">GYRO-DROGUE TETHER FLIGHT</div>
 <h1 class="title-logo">SLINGSPAN</h1>
-<p class="title-hook">Reel your weighted tail drogue to shift CG, snap-tighten whip turns, and slingshot around sky-pylons.</p>
+<p class="title-hook">Reel your spinning drogue to shift CG, precess whip arcs, and slingshot sky-pylons.</p>
 <div class="title-actions">
 <button id="btnTitleFly" type="button" class="btn-primary">FLY SORTIE</button>
-<button id="btnTitleHangar" type="button" class="btn-secondary">HANGAR MATRIX</button>
+<button id="btnTitleHangar" type="button" class="btn-secondary">HANGAR (1440)</button>
 </div>
 </section>
 <div id="topControlsBar" class="quick-bar hidden">
@@ -30,15 +30,15 @@
 <header class="hangar-head">
 <div>
 <div class="hangar-kicker">SLINGSPAN FLIGHT HANGAR · COUPLED ODE RIGGING</div>
-<h2 class="hangar-title">SELECT TETHER RIG</h2>
+<h2 class="hangar-title">RIG &amp; COURSE MATRIX</h2>
 </div>
-<div id="hangarMatrixBadge" class="matrix-badge">16 RIGS FLYING - 1440 MATRIX</div>
+<div id="hangarMatrixBadge" class="matrix-badge">1440 RIGS · 8 COURSES</div>
 </header>
 <div id="hangarRigSummary" class="rig-summary"></div>
-<div class="hangar-columns">
+<div class="hangar-body">
 <div id="hangarAxesHost" class="axes-column"></div>
 <aside class="delta-column">
-<div class="delta-heading">COUPLED PHYSICS DELTA BARS</div>
+<div class="delta-heading">ODE PHYSICS DELTAS</div>
 <div id="hangarDeltaHost" class="delta-bars-host"></div>
 <div class="hangar-footer">
 <button id="btnHangarLaunch" type="button" class="btn-primary btn-wide">LAUNCH SORTIE</button>
@@ -79,13 +79,13 @@
 <h2 class="modal-title">HOW TO SLINGSPAN</h2>
 <div class="help-grid">
 <div class="help-block">
-<h3>THE TETHER HOOK</h3>
+<h3>COUPLED TETHER PHYSICS</h3>
 <ul>
-<li><strong>Long Cable:</strong> Stable weathervane pull, wide arcs, slack risk when diving.</li>
-<li><strong>Reel In Mid-Turn (Q / R / Wheel Up):</strong> Ice-skater effect accelerates the swinging drogue and yanks your tail into tight whip turns.</li>
-<li><strong>Slack → Taut Snap:</strong> Diving makes cable cyan/slack (twitchy); pulling up snaps it taut with a pitch/yaw impulse.</li>
-<li><strong>Pylon Pivot:</strong> Sweep your cable near a sky-pylon collar to latch a live fulcrum, orbit, then press <strong>SPACE</strong> to fling out.</li>
-<li><strong>Sway Resonance:</strong> Over-banking excites pendulum sway; counter-bank or change cable length to damp it.</li>
+<li><strong>Long Cable:</strong> Stable weathervane pull, wide arcs, slack risk in dives.</li>
+<li><strong>Reel In Mid-Turn (Q / R / Wheel):</strong> Ice-skater whip accelerates the drogue and snaps turn radius tight.</li>
+<li><strong>Gyro Precession:</strong> Fast rotor RPM resists swing-plane change; reeling in during sway precesses the whip plane to steer around pylons.</li>
+<li><strong>Pylon Pivot:</strong> Sweep cable across a pylon collar to latch a live fulcrum, orbit, then press <strong>SPACE</strong> to fling.</li>
+<li><strong>Sway Resonance:</strong> Counter-bank or shift cable length to damp sway oscillation.</li>
 </ul>
 </div>
 <div class="help-block">
@@ -95,8 +95,7 @@
 <li><strong>Shift / Ctrl:</strong> Throttle Up / Down</li>
 <li><strong>Q / E</strong> (or <strong>R / F</strong>, <strong>Mouse Wheel</strong>): Reel Cable In / Out</li>
 <li><strong>Space:</strong> Release Pylon Anchor (Slingshot Fling)</li>
-<li><strong>C:</strong> Cycle Auto-Framing Camera</li>
-<li><strong>P / Esc:</strong> Pause · <strong>Backspace:</strong> Restart · <strong>M:</strong> Hangar · <strong>V:</strong> Audio</li>
+<li><strong>C:</strong> Cycle Camera · <strong>P / Esc:</strong> Pause · <strong>M:</strong> Hangar · <strong>V:</strong> Audio</li>
 </ul>
 </div>
 </div>

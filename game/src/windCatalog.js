@@ -1,20 +1,14 @@
-// Wind regime & pylon-course catalog: V1 ships 2 regimes; schema expands to 8 rows without code changes.
-export const WIND_SCHEMA_SLOTS = 8;
-export const WIND_CATALOG = [
- {
-  id: 'ridge-breeze', name: 'RIDGE-BREEZE', tag: 'LAMINAR',
-  summary: 'Crisp valley cross-breeze with gentle canyon thermals and sweeping pylon spacing.',
-  baseWindVec: { x: 4.2, y: 0.3, z: -2.4 }, shearGradient: 0.018, gustAmp: 2.2, gustFreq: 0.28, thermalStrength: 2.6,
-  pylonLayoutId: 'valley-chain', parTimeSec: 78,
-  skyTop: '#0b1e3b', skyMid: '#245b92', skyHorizon: '#f2b880', fogColor: '#d9b597', sunColor: '#fff1c1',
-  sunDir: { x: 0.42, y: 0.34, z: 0.84 },
- },
- {
-  id: 'canyon-shear', name: 'CANYON-SHEAR', tag: 'TURBULENT',
-  summary: 'Strong golden-hour crosswind shear that excites pendulum resonance around tight pylons.',
-  baseWindVec: { x: -9.5, y: 0.6, z: -4.8 }, shearGradient: 0.042, gustAmp: 5.4, gustFreq: 0.52, thermalStrength: 4.5,
-  pylonLayoutId: 'canyon-slingshot', parTimeSec: 86,
-  skyTop: '#161734', skyMid: '#4c3e75', skyHorizon: '#ff9955', fogColor: '#d99375', sunColor: '#ffd996',
-  sunDir: { x: -0.36, y: 0.27, z: 0.89 },
- },
+// 8 distinct wind regimes: 3D drift vector, altitude shear, harmonic gusts, and ridge thermals.
+const ROWS = [
+ ['ridge-breeze', 'RIDGE-BREEZE', 'LAMINAR', 'Crisp valley cross-breeze with gentle ridge lift.', 4.2, 0.3, -2.4, 0.018, 2.2, 0.28, 2.6, 0],
+ ['canyon-shear', 'CANYON-SHEAR', 'CROSSWIND', 'Brisk cross-canyon shear that excites sway resonance.', -9.5, 0.6, -4.8, 0.042, 5.4, 0.52, 4.5, 6],
+ ['thermal-pulse', 'THERMAL-PULSE', 'UPDRAFTS', 'Boisterous sunlit canyon thermals lifting the drogue.', 2.5, 1.6, -1.8, 0.022, 3.1, 0.36, 7.4, 2],
+ ['gale-cross', 'GALE-CROSS', 'GALE 14m/s', 'Roaring 14 m/s beam gale demanding gyro precession control.', 13.8, 0.8, -5.2, 0.056, 6.8, 0.64, 5.2, 10],
+ ['valley-calm', 'VALLEY-CALM', 'GLASS AIR', 'Near-zero laminar dawn air for pure pendulum precision.', 1.1, 0.1, -0.6, 0.008, 0.8, 0.18, 1.2, -4],
+ ['jet-stream', 'JET-STREAM', 'HIGH SHEAR', 'Strong upper-altitude headwind shear above 110m.', -4.8, 0.2, -11.4, 0.068, 4.2, 0.44, 3.0, 8],
+ ['katabatic', 'KATABATIC', 'DOWNDRAFT', 'Cold mountain sink drafts testing slack-to-taut recovery.', 6.6, -2.1, 4.2, 0.036, 4.6, 0.48, 1.8, 5],
+ ['rotor-gust', 'ROTOR-GUST', 'TURBULENT', 'Rapid oscillating ridge rotors that test sway damping.', -7.8, 0.5, 3.4, 0.048, 7.6, 0.82, 5.8, 9],
 ];
+export const WIND_CATALOG = ROWS.map(([id, name, tag, summary, wx, wy, wz, shearGradient, gustAmp, gustFreq, thermalStrength, parDeltaSec]) => ({
+ id, name, tag, summary, baseWindVec: { x: wx, y: wy, z: wz }, shearGradient, gustAmp, gustFreq, thermalStrength, parDeltaSec,
+}));
