@@ -65,8 +65,8 @@ export function renderTerrainMesh(ctx, cam, course, timeSec) {
   const ndl = clamp(dot3({ x: (a.n.x + b.n.x + d.n.x + e.n.x) * 0.25, y: (a.n.y + b.n.y + d.n.y + e.n.y) * 0.25, z: (a.n.z + b.n.z + d.n.z + e.n.z) * 0.25 }, sun), 0, 1);
   const awz = (a.wz + b.wz + d.wz + e.wz) * 0.25;
   const base = biomeRgb((a.wx + b.wx + d.wx + e.wx) * 0.25, awz, ah, (a.sl + b.sl + d.sl + e.sl) * 0.25, wat, (a.bk + b.bk + d.bk + e.bk) * 0.25, a.rw || b.rw || d.rw || e.rw, course);
-  const sc = (1 - ndl) * 0.26, wl = wat ? 0.92 + ndl * 0.35 + gl * Math.sin(awz * 0.03) : 0.48 + ndl * 0.8, ft = clamp((az - 680) / 1450, 0, 0.8);
-  const col = `rgb(${Math.round(lerp(clamp(base[0] * wl + ndl * 24, 0, 255), fog[0], ft))},${Math.round(lerp(clamp(base[1] * wl + ndl * 14, 0, 255), fog[1], ft))},${Math.round(lerp(clamp(base[2] * (wl + sc * 0.5) + sc * 34, 0, 255), fog[2], ft))})`;
+  const sc = (1 - ndl) * 0.22, wl = wat ? 0.98 + ndl * 0.36 + gl * Math.sin(awz * 0.03) : 0.56 + ndl * 0.78, ft = clamp((az - 700) / 1450, 0, 0.76);
+  const col = `rgb(${Math.round(lerp(clamp(base[0] * wl + ndl * 30, 0, 255), fog[0], ft))},${Math.round(lerp(clamp(base[1] * wl + ndl * 20, 0, 255), fog[1], ft))},${Math.round(lerp(clamp(base[2] * (wl + sc * 0.45) + sc * 32, 0, 255), fog[2], ft))})`;
   ctx.fillStyle = ctx.strokeStyle = col; ctx.lineWidth = 0.85;
   ctx.beginPath(); ctx.moveTo(a.pr.sx, a.pr.sy); ctx.lineTo(b.pr.sx, b.pr.sy); ctx.lineTo(d.pr.sx, d.pr.sy); ctx.lineTo(e.pr.sx, e.pr.sy); ctx.closePath(); ctx.fill(); ctx.stroke();
  }
