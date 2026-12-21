@@ -22,3 +22,7 @@ Zero-dependency desktop-browser flight game: golden-hour Canvas 2D 3D projection
 `vec3`, `physicsConstants`, `cameraMath`, `airframeCatalog`, `winchCatalog`, `drogueCatalog`, `windCatalog`, `courseCatalog`, `sortieMatrix`, `windField`, `terrainHeight`, `pylonField`, `drogueAero`, `gyroPrecession`, `tetherSolver`, `airframePhysics`, `coupledSim`, `skyRenderer`, `terrainMesh`, `runwayRenderer`, `pylonRenderer`, `aircraftRenderer`, `cableRenderer`, `sceneCompositor`, `hudTelemetry`, `cockpitGauges`, `minimap`, `audioSynth`, `inputController`, `menus`, `results`, `shotPresets`, `main`.
 
 <!-- badges -->
+
+[![make.fun · best-flight-game-20261220-1200](https://make.fun/badge/best-flight-game-20261220-1200.svg)](https://make.fun/bounty/best-flight-game-20261220-1200?utm_source=github&utm_medium=readme&utm_campaign=best-flight-game-20261220-1200)
+[![rank](https://make.fun/badge/best-flight-game-20261220-1200/loong20001018-sys/slingspan/rank.svg)](https://make.fun/bounty/best-flight-game-20261220-1200/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-flight-game-20261220-1200)
+[![reward](https://make.fun/badge/best-flight-game-20261220-1200/loong20001018-sys/slingspan/reward.svg)](https://make.fun/bounty/best-flight-game-20261220-1200?utm_source=github&utm_medium=readme&utm_campaign=best-flight-game-20261220-1200)
